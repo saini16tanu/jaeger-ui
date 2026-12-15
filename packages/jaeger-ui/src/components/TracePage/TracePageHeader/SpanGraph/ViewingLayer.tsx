@@ -114,6 +114,10 @@ function ViewingLayer(props: ViewingLayerProps) {
     const anchor = time.reframe ? time.reframe.anchor : value;
     const [start, end] = value < anchor ? [value, anchor] : [anchor, value];
     manager.resetBounds();
+    if (start === end) {
+      propsRef.current.updateNextViewRangeTime({ reframe: undefined });
+      return;
+    }
     propsRef.current.updateViewRangeTime(start, end, 'minimap');
   }, []);
 

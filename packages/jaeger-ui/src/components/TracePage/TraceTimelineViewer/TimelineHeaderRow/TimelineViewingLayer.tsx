@@ -158,6 +158,10 @@ function TimelineViewingLayer(props: TimelineViewingLayerProps) {
       const { anchor, shift } = getAnchorAndShift(value);
       const [start, end] = shift < anchor ? [shift, anchor] : [anchor, shift];
       manager.resetBounds();
+      if (start === end) {
+        propsRef.current.updateNextViewRangeTime({ reframe: undefined });
+        return;
+      }
       propsRef.current.updateViewRangeTime(start, end, 'timeline-header');
     },
     [getAnchorAndShift]

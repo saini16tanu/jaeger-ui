@@ -8,10 +8,7 @@ interface ITimeCursorUpdate {
 }
 
 interface ITimeReframeUpdate {
-  reframe: {
-    anchor: number;
-    shift: number;
-  };
+  reframe: IViewRangeTime['reframe'];
 }
 
 interface ITimeShiftEndUpdate {

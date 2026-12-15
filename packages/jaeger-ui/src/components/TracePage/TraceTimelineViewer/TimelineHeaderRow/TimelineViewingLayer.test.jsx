@@ -176,6 +176,17 @@ describe('<TimelineViewingLayer>', () => {
       });
     });
 
+    it('keeps the zoom unchanged when the drag ends at its anchor', () => {
+      const anchor = mapFromSubRange(viewStart, viewEnd, 0.5);
+      const viewRangeTime = { ...props.viewRangeTime, reframe: { anchor, shift: anchor } };
+
+      render(<TimelineViewingLayer {...props} viewRangeTime={viewRangeTime} />);
+      getDragger().triggerDragEnd(0.5);
+
+      expect(props.updateViewRangeTime).not.toHaveBeenCalled();
+      expect(props.updateNextViewRangeTime).toHaveBeenLastCalledWith({ reframe: undefined });
+    });
+
     it('handles drag end and orders the resulting range', () => {
       const anchor = 0.75;
       const manager = { resetBounds: vi.fn() };
